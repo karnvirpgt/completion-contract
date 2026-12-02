@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "run_id": "replace-with-fresh-run-id",
+  "objective": "Produce a two-value summary, exercise the export, and confirm it is available at the approved recipient target.",
+  "scope": "Use synthetic sample inputs and the approved practice environment only. No external publication.",
+  "workers": ["worker"],
+  "artifacts": {
+    "summary": "summary.txt"
+  },
+  "required_contexts": {
+    "workflow": true,
+    "recipient": true
+  },
+  "gates": {
+    "outcome": {
+      "kind": "outcome",
+      "verifier": "reviewer",
+      "target": "summary",
+      "criterion": "Independently recompute the sum from the named source sample and compare it with the summary. Record expected and observed values and source identity."
+    },
+    "export": {
+      "kind": "workflow",
+      "verifier": "workflow-observer",
+      "target": "practice-export",
+      "criterion": "Exercise the approved exporter with two known inputs and check its final output against the expected result."
+    },
+    "readback": {
+      "kind": "recipient",
+      "verifier": "recipient-observer",
+      "target": "practice-inbox",
+      "criterion": "From the approved recipient perspective read back the named item and compare its exact bytes against the accepted summary."
+    }
+  }
+}

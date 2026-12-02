@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "contract_sha256": "REPLACE_WITH_APPROVED_CONTRACT_SHA256",
+  "run_id": "replace-with-fresh-run-id",
+  "gate_id": "outcome",
+  "verifier": "reviewer",
+  "target": "summary",
+  "verdict": "REPLACE_WITH_OBSERVED_PASS_FAIL_OR_BLOCKED",
+  "subjects": {
+    "summary": "REPLACE_WITH_FULL_FROZEN_ARTIFACT_SHA256"
+  },
+  "observation_sha256": "REPLACE_WITH_GATE_OBSERVATION_FILE_SHA256"
+}
